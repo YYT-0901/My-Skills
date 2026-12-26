@@ -105,6 +105,16 @@ const pages: Record<string, Page> = {
       description: 'Add grain to a three-color radial gradient with hash(). Adjust grain size and strength independently and see why the texture stays still as the light moves.',
     },
   },
+  '/lessons/08/': {
+    zh: {
+      title: '用 GLSL 绘制流动渐变',
+      description: '从四个采样点出发，用双线性插值和 smoothstep() 生成平滑的灰度噪声图，再给噪声上色，用两组噪声扭曲采样位置，让颜色流动起来。',
+    },
+    en: {
+      title: 'Flowing Gradients in GLSL',
+      description: 'Build smooth value noise with bilinear interpolation and smoothstep(). Map the noise to an aurora palette and animate it by warping the sample coordinates.',
+    },
+  },
   '/playground/': {
     zh: {
       title: '在线 GLSL 着色器编辑器 · Shader Playground',

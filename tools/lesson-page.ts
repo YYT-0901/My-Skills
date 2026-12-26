@@ -13,6 +13,7 @@ const reveals: Record<string, number[]> = {
   '05': [3, 4, 5],
   '06': [3, 4, 5, 6, 7],
   '07': [3, 4, 5],
+  '08': [3, 4, 5, 6, 7, 8],
 };
 
 function escape(value: string) {

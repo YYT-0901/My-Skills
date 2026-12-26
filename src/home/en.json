@@ -52,6 +52,11 @@
       "label": "Lesson 07",
       "title": "Grainy Gradient",
       "summary": "Add grain to a three-color gradient and adjust its size and strength independently."
+    },
+    "08": {
+      "label": "Lesson 08",
+      "title": "Flowing Gradient",
+      "summary": "Interpolate random shades into smooth noise, add color, and warp the shapes as they move."
     }
   }
 }

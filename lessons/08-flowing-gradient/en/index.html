@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Flowing Gradient · Shader for Designers</title>
+    <link rel="icon" href="../../../assets/brand/reader.svg">
+    <link rel="stylesheet" href="../article.css">
+    <script defer src="../../../assets/scripts/course-language.js"></script>
+    <script defer src="../../../assets/scripts/topbar.js"></script>
+  </head>
+  <body>
+    <header class="coursebar">
+      <nav aria-label="Course navigation">
+        <span class="brand">
+          <a class="home-icon" href="../../../en/index.html" aria-label="Course homepage"><img width="26" height="26" src="../../../assets/brand/reader.svg" alt=""></a>
+          <span>Shader for Designers</span>
+        </span>
+        <a class="playground-nav" target="_blank" rel="noopener" href="../../playground/en/index.html?lesson=08" lang="en">Playground</a>
+        <details class="picker">
+          <summary>Lesson 08<i aria-hidden="true"></i></summary>
+          <div class="options">
+            <a href="../../01-what-is-a-shader/en/"><small>01</small>What Is a Shader?</a>
+            <a href="../../02-coordinates-and-color/en/"><small>02</small>Coordinates and Color</a>
+            <a href="../../03-draw-a-circle/en/"><small>03</small>Drawing a Circle</a>
+            <a href="../../04-radial-gradients-and-feathering/en/"><small>04</small>Radial Gradients and Feathering</a>
+            <a href="../../05-animation-and-interaction/en/"><small>05</small>Animation and Interaction</a>
+            <a href="../../06-dot-patterns/en/"><small>06</small>Dot Patterns</a>
+            <a href="../../07-grainy-gradient/en/"><small>07</small>Grainy Gradient</a>
+            <a href="../../08-flowing-gradient/en/" aria-current="page"><small>08</small>Flowing Gradient</a>
+          </div>
+        </details>
+        <span class="rule"></span>
+        <a class="language" href="../" hreflang="zh-CN" aria-label="切换到中文">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          <span lang="zh-CN">中文</span>
+        </a>
+        <a class="github-link" target="_blank" rel="noopener" href="https://github.com/zhiyuang/shader-for-designers" aria-label="View course source on GitHub" title="View course source on GitHub"><img src="../../../assets/brand/github.svg" width="18" height="18" alt=""></a>
+      </nav>
+    </header>
+    <main>
+      <article>
+        <header class="lesson-head">
+          <div class="cover" aria-hidden="true">
+            <img src="cover.png" width="1920" height="1080" alt="">
+          </div>
+          <div class="identity">
+            <p class="eyebrow">Shader for Designers · Lesson 08</p>
+            <h1>Flowing Gradient</h1>
+            <div class="deck-link">
+              <span class="author"><img src="../../../slides/01-what-is-a-shader/assets/presenter.png" width="18" height="18" alt="">Gavin</span>
+              <a href="../../../slides/08-flowing-gradient/en/dist/index.html">Open full slide deck</a>
+            </div>
+          </div>
+        </header>
+        <details class="contents">
+          <summary>Contents <span>8 sections</span></summary>
+          <nav aria-label="Contents">
+            <ol>
+              <li><a href="#section-1"><span>01</span>Final Result</a></li>
+              <li><a href="#section-2"><span>02</span>Start with Grayscale Grain</a></li>
+              <li><a href="#section-3"><span>03</span>Interpolate Between Two Samples</a></li>
+              <li><a href="#section-4"><span>04</span>Interpolate Horizontally, Then Vertically</a></li>
+              <li><a href="#section-5"><span>05</span>Generate Grayscale Noise</a></li>
+              <li><a href="#section-6"><span>06</span>Soften Transitions with <code>smoothstep()</code></a></li>
+              <li><a href="#section-7"><span>07</span>Color the Noise</a></li>
+              <li><a href="#section-8"><span>08</span>Make the Colors Flow</a></li>
+            </ol>
+          </nav>
+        </details>
+        <div class="slide-heading">
+          <h2 id="section-1"><span aria-hidden="true">01</span>Final Result</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="Final Result" src="../../../slides/08-flowing-gradient/en/dist/index.html?embed=1#slide-1"></iframe>
+        </figure>
+        <p>Hello, everyone. Today we’ll look at how to make this flowing gradient.</p>
+        <p>Last time we made a grainy gradient. We’ll build today’s effect on top of that.</p>
+        <div class="slide-heading">
+          <h2 id="section-2"><span aria-hidden="true">02</span>Start with Grayscale Grain</h2>
+        </div>
+        <figure>
+          <iframe loading="lazy" title="Start with Grayscale Grain" src="../../../slides/08-flowing-gradient/en/dist/index.html?embed=1#slide-2"></iframe>
+        </figure>
+        <p>Here’s the grain we made with <code>hash()</code> last time. Each square has a random value, and we’ve shown those values as different shades of gray.</p>
+        <p>Each square here actually contains quite a few pixels. I’ve marked two squares, A and B. <strong>How can we put a gradient between these two distinct shades?</strong></p>
+        <div class="slide-heading">
+          <h2 id="section-3"><span aria-hidden="true">03</span>Interpolate Between Two Samples</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="Interpolate Between Two Samples" src="../../../slides/08-flowing-gradient/en/dist/index.html?embed=1#slide-3"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>Click blank space<br> to continue</span>
+          </figcaption>
+        </figure>
+        <p>To make a gradient, we first need to <strong>interpolate</strong>. We start with two fixed values and fill in values between them so that one gradually changes into the other.</p>
+        <p>The gray values of our two squares are 0.38 and 0.84. We can use those as the endpoints.</p>
+        <p>For the midpoint, we just add the two values and divide by 2. <strong>But how do we find the value at any position between them?</strong></p>
+        <p>The formula looks a lot like the one we saw for <code>mix()</code>. Multiply the first value by one minus the current position, then add the second value times the current position.</p>
+        <p>Let’s drag the slider. When <code>t</code> is 0.73, we get <code>0.38 × (1 − 0.73) + 0.84 × 0.73 = 0.7158</code>. This is the general formula for linear interpolation we saw when we covered <code>mix()</code>.</p>
+        <div class="slide-heading">
+          <h2 id="section-4"><span aria-hidden="true">04</span>Interpolate Horizontally, Then Vertically</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="Interpolate Horizontally, Then Vertically" src="../../../slides/08-flowing-gradient/en/dist/index.html?embed=1#slide-4"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>Click blank space<br> to continue</span>
+          </figcaption>
+        </figure>
+        <p>So far we’ve interpolated in one direction. We’re working in two dimensions, so to fill the whole area we also need to interpolate vertically.</p>
+        <p>Let’s look at <strong>bilinear interpolation</strong>. Once we do that, the gradient fills the entire area.</p>
+        <p><strong>What would happen if we applied this gradient to the whole image we saw earlier?</strong></p>
+        <p><strong>First, how do we implement bilinear interpolation in code?</strong> It’s pretty simple. We interpolate horizontally along the bottom and top edges. Once we have <code>bottom</code> and <code>top</code>, we interpolate vertically between those two values.</p>
+        <p>The result, <code>n</code>, is the gray value after interpolating in both dimensions.</p>
+        <div class="slide-heading">
+          <h2 id="section-5"><span aria-hidden="true">05</span>Generate Grayscale Noise</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="Generate Grayscale Noise" src="../../../slides/08-flowing-gradient/en/dist/index.html?embed=1#slide-5"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>Click blank space<br> to continue</span>
+          </figcaption>
+        </figure>
+        <p><strong>Once we have a gradient in one cell, what happens when we apply it to the whole image?</strong></p>
+        <p>Now we have a random gradient across the entire image. Some areas are black, some are white, and some fall in between. It looks a little messy, but the shades blend together more than they did in the grain we started with.</p>
+        <p>There’s a small detail here. We can still see lines along the edges of the cells. We’ll look at how to get rid of those in a moment.</p>
+        <p><strong>How do we get this noise gradient in all those cells?</strong></p>
+        <p>First we multiply the current fragment’s <code>uv</code> by 8, giving us <code>vec2 p = uv * 8.0</code>. As you may remember, that divides the image into an 8 × 8 grid.</p>
+        <p>With <code>floor(p)</code>, we get the <code>id</code> of the current cell. Each cell has its own <code>id</code>. With <code>fract(p)</code>, we get <strong>the fragment’s position inside that cell</strong>.</p>
+        <p>Next we find the values at the four corners using the same <code>hash()</code> function we introduced last time. We start at <code>id</code>. Adding 1 horizontally takes us to the right, at <code>id + vec2(1.0, 0.0)</code>. Adding 1 vertically takes us up, to <code>id + vec2(0.0, 1.0)</code>. The diagonally opposite corner is at <code>id + vec2(1.0, 1.0)</code>.</p>
+        <p>That gives us all four gray values. We use the same bilinear interpolation to get a gradient inside the cell. Put all those gradients together and we get the image you see here.</p>
+        <div class="slide-heading">
+          <h2 id="section-6"><span aria-hidden="true">06</span>Soften Transitions with <code>smoothstep()</code></h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="Soften Transitions with smoothstep()" src="../../../slides/08-flowing-gradient/en/dist/index.html?embed=1#slide-6"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>Click blank space<br> to continue</span>
+          </figcaption>
+        </figure>
+        <p><strong>How can we make the lines between the cells less noticeable?</strong> We’ll use a function we’ve seen before, <code>smoothstep()</code>.</p>
+        <p>Drag the divider to compare the two. With linear interpolation the boundaries are still very clear. With <code>smoothstep()</code>, the transition is so gradual that the edges almost disappear. That has a lot to do with how <code>smoothstep()</code> works.</p>
+        <p><strong>How do we use <code>smoothstep()</code> to make this transition smoother?</strong> We just wrap <code>fract(p)</code> in <code>smoothstep()</code>, giving us <code>smoothstep(0.0, 1.0, fract(p))</code>.</p>
+        <p>Now we have a gradient in shades of gray. Let’s tidy up the code and pull that calculation into a function called <code>valueNoise()</code>. We’re going to use it several times, so we’ll define it now.</p>
+        <div class="slide-heading">
+          <h2 id="section-7"><span aria-hidden="true">07</span>Color the Noise</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="Color the Noise" src="../../../slides/08-flowing-gradient/en/dist/index.html?embed=1#slide-7"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>Click blank space<br> to continue</span>
+          </figcaption>
+        </figure>
+        <p><strong>Now that we have a range of grays, how do we add color?</strong> We can layer several colors. I tried four here. They fill out the image and give us some variation in color.</p>
+        <p>You can see the four colors in the code. Again, we interpolate between them with <code>mix()</code>. Each time, <strong>the current gray value determines the color</strong>. Our grayscale gradient is now a gradient that moves through several colors.</p>
+        <p>We’re already very close to the effect we saw at the start. <strong>How can we set the image in motion and make the gradient flow?</strong></p>
+        <p>First, let’s pull this part of the code into another function, <code>getColor()</code>. It takes a gray value and works out the color at that point using the same four colors.</p>
+        <div class="slide-heading">
+          <h2 id="section-8"><span aria-hidden="true">08</span>Make the Colors Flow</h2>
+        </div>
+        <figure class="click-reveal">
+          <iframe loading="lazy" title="Make the Colors Flow" src="../../../slides/08-flowing-gradient/en/dist/index.html?embed=1#slide-8"></iframe>
+          <figcaption class="click-hint">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../../assets/hints/click-still.png">
+              <img loading="lazy" src="../../../assets/hints/click.gif" width="32" height="32" alt="">
+            </picture>
+            <span>Click blank space<br> to continue</span>
+          </figcaption>
+        </figure>
+        <p>Let’s start with the still noise image again. The simplest way to animate it is to slide it horizontally or vertically. That’s easy enough to do. You can see the result here, but I’d also like the shapes themselves to change as they move.</p>
+        <p>Something like this. We can adjust the distortion strength here, too. Different strengths give the image a different look.</p>
+        <p><strong>So how did we make this effect?</strong></p>
+        <p>First we need <code>uTime</code>, the time passed in from outside the shader. We want the whole image to change over time.</p>
+        <p>Then we use <code>valueNoise()</code> in both the horizontal and vertical directions. Think of <code>valueNoise()</code> as another way to generate random values. We get one value for the horizontal component <code>x</code> and another for the vertical component <code>y</code>. Put them together and we have a two-dimensional vector, <code>flow</code>.</p>
+        <p>We add the <code>offset</code> from <code>flow</code> to our original coordinates <code>p</code>, then add the movement over time. We pass the resulting <code>q</code> into <code>valueNoise()</code> to get a gray value and use that to calculate the final color.</p>
+        <p>Now the colors change and <strong>the shapes themselves flow</strong>. In our earlier 8 × 8 grid, the sample points were fixed. Now the offset varies from point to point, so some transitions spread out and others get squeezed together. That gives the whole image a more random feel.</p>
+        <p>Let’s change a value and see what happens. In <code>(uv - 0.5) * 3.5</code>, lower <code>3.5</code> to <code>0.5</code>. It feels like zooming in, as though we’re interpolating over a very small area. Raise it to <code>8.5</code> and <strong>more shapes fit into the image</strong>.</p>
+        <p>Try adjusting these values yourself. In shader programming there often isn’t a single prescribed value for a parameter. It depends on the effect you’re after. Once you have the rough shapes in place, you can keep changing the values to see what gets you closer to the look you want.</p>
+        <p>We can also expose these parameters as controls for designers or artists. That way they can fine-tune the effect themselves.</p>
+        <p>OK, that’s it for today. We started with the grainy gradient from the last lesson and turned it into a flowing gradient. Thanks, everyone. Bye!</p>
+        <nav class="related-lessons" aria-labelledby="related-lessons">
+          <h2 id="related-lessons">Keep learning</h2>
+          <div><a href="../../07-grainy-gradient/en/index.html"><small>Lesson 07</small>Grainy Gradient</a><a href="../../06-dot-patterns/en/index.html"><small>Lesson 06</small>Dot Patterns</a></div>
+          <a class="playground-link" href="../../playground/en/index.html?lesson=08">Try this shader in the playground &rarr;</a>
+        </nav>
+      </article>
+    </main>
+  </body>
+</html>
