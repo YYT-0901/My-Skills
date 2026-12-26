@@ -10,6 +10,8 @@
   "start": "Start journey",
   "book": "Animated course book",
   "shelf": "Lessons",
+  "designArticleTitle": "HTML: From Web Pages to Design Files",
+  "designArticleSummary": "How designers can use AI and HTML to test layouts, motion and interactions in a browser, and where the format falls short for final delivery.",
   "motionArticleTitle": "How to Vibe Code Website Animations",
   "motionArticleSummary": "How I worked with Codex to animate the book on this homepage, fine-tuned the page turn, and tried three more ways to display the covers.",
   "experimentAlt": "A River in Mist",

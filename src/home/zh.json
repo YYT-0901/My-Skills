@@ -10,6 +10,8 @@
   "start": "开始学习",
   "book": "课程翻书动画",
   "shelf": "课程列表",
+  "designArticleTitle": "HTML：从网页到设计文件",
+  "designArticleSummary": "从排版、动效到交互，设计师可以借助 AI 将初步想法做成 HTML 原型。本文讨论这种设计文件的表达能力和交付局限。",
   "motionArticleTitle": "如何 Vibe Coding 网站里的动效",
   "motionArticleSummary": "从首页那本会翻页的书说起，聊聊我怎么找参考、让 Codex 写动效，再亲手校准细节。文末附三种动效的 HTML 源码。",
   "experimentAlt": "烟江孤舟",

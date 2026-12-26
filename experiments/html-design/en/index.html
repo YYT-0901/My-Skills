@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML: From Web Pages to Design Files</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/styles/book-article.css">
+  <script defer src="../../../assets/scripts/course-language.js"></script>
+  <script defer src="../../../assets/scripts/topbar.js"></script>
+<style>
+.deck-link{font-size:.8rem;gap:4px 8px}
+.deck-link time,.reading-time{color:var(--color-lesson-meta);white-space:nowrap}
+.deck-link time::before,.reading-time::before{content:"·";margin-right:8px}
+@media(max-width:365px){.deck-link{column-gap:5px;font-size:.75rem}.deck-link time::before,.reading-time::before{margin-right:5px}}
+.lesson-head+.slide-heading{border:0;margin-top:0;padding-top:0}
+figure img{display:block;width:100%;height:auto;border-radius:8px;cursor:zoom-in}
+table{width:100%;max-width:700px;margin:26px auto;border-collapse:collapse;line-height:1.65;font-size:.96rem}
+td,th{border-bottom:1px solid var(--color-border);text-align:left;padding:12px;overflow-wrap:anywhere}
+th{background:var(--color-hover);font-weight:var(--weight-heading)}
+td:first-child{font-weight:var(--weight-label)}
+@media(max-width:560px){td,th{padding:9px 5px}table{font-size:.82rem}}
+</style>
+</head>
+<body>
+<header class="coursebar">
+  <nav aria-label="Course navigation">
+    <span class="brand"><a class="home-icon" href="../../../en/index.html" aria-label="Course homepage"><img width="26" height="26" src="../../../assets/brand/course-mark.png" alt=""></a><span>Shader for Designers</span></span>
+    <a class="language" href="../index.html" hreflang="zh-CN">中文</a>
+  </nav>
+</header>
+<main>
+<article>
+  <header class="lesson-head">
+    <div class="identity">
+      <p class="eyebrow">Creative experiment</p>
+      <h1>HTML: From Web Pages to Design Files</h1>
+      <div class="deck-link"><span class="author"><img src="../../../slides/01-what-is-a-shader/assets/presenter.png" alt="">Gavin</span><time datetime="2026-12-26">Dec 26, 2026</time><span class="reading-time">6 min read</span></div>
+    </div>
+  </header>
+<div class="slide-heading"><h2 id="s1">1. AI and HTML</h2></div>
+<p>HTML is best known for building web pages. As AI coding tools become more widely available, designers are also using HTML to create posters, presentations and interactive animations. All of these can be generated from code and previewed in a browser.</p>
+<figure><a href="../01-works.webp"><img src="../01-works.webp" alt="Four works with the same file extension" width="1672" height="941"></a></figure>
+<p>In a traditional web design workflow, designers usually finish a mockup before developers translate it into HTML and CSS. With AI, designers can work in HTML from the first draft, preview the results directly in a browser and keep refining the layout, styling and interactions in the same file.</p>
+<blockquote>When an HTML file preserves the original structure of a design and serves as the basis for future edits, it functions as a design source file.</blockquote>
+<div class="slide-heading"><h2 id="s2">2. HTML and traditional design files</h2></div>
+<p><a href="https://home.cern/science/computing/the-birth-of-the-web/">Tim Berners-Lee proposed the World Wide Web at CERN in 1989</a>. One early goal was to help researchers at different institutions share information. Early HTML (HyperText Markup Language) described headings, paragraphs and links. Support for images, audio, video and interactive content followed. Browsers on different operating systems can display the same document because they follow shared, public standards.</p>
+<p>Photoshop, Illustrator and Figma each use their own data model. Photoshop’s PSD files preserve masks and adjustment layers, Illustrator’s AI files preserve vector paths and anchor points, and Figma documents retain relationships between components and instances. Designers can reopen a file and continue working with its original structure.</p>
+<figure><a href="../02-tools.webp"><img src="../02-tools.webp" alt="Native design formats compared with editing and running an HTML file" width="1672" height="941"></a></figure>
+<p>Design tools define the types of elements, their properties and the operations available to users. Figma’s <a href="https://developers.figma.com/docs/plugins/api/nodes/">developer documentation</a> describes layers as different types of nodes. Selecting a rectangle reveals its width, height, corner radius, fill and stroke. Each of these controls maps to a property of the rectangle node, giving designers a consistent way to edit similar elements.</p>
+<p>HTML tags and CSS properties also have precise definitions. <a href="https://html.spec.whatwg.org/">Open web standards</a> allow different developers to build tools for generating, editing and rendering HTML. A designer can export HTML from a layout tool, animate the title in a code editor and ask AI to adjust the timing. These steps can all use the same file as long as the tools preserve and understand the existing code.</p>
+<p>Some vendors publish their file formats as well, including Adobe’s <a href="https://www.adobe.com/devnet-apps/photoshop/fileformatashtml/">PSD specification</a>. HTML has another advantage. <strong>Browsers provide a widely available, cross-platform environment for running designs.</strong> Given the necessary assets and a compatible browser, a client can open an interactive product demo and rotate the model without installing the design software.</p>
+<div class="slide-heading"><h2 id="s3">3. Design capabilities of HTML</h2></div>
+<figure><a href="../03-container.webp"><img src="../03-container.webp" alt="HTML as a container for CSS, SVG, JavaScript and GPU graphics" width="1672" height="941"></a></figure>
+<p>HTML describes the structure of content such as headings, paragraphs and images. An HTML file can also contain CSS and JavaScript. CSS controls typography, colors, spacing and layout. It can adapt the same content to several columns on desktop and a single column on mobile.</p>
+<p>Browsers offer several ways to draw in two dimensions. SVG describes vector paths and shapes, making it useful for icons, logos and illustrations. Canvas 2D lets programs draw lines, images and text directly onto a surface and update many shapes frame by frame.</p>
+<p>JavaScript can update a design in response to user input or changes in data. When someone drags a timeline in an interactive chart, the program can recalculate the data for the selected interval and update the curves, axes and statistics together.</p>
+<p>With <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API">WebGL</a> and <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API">WebGPU</a>, browsers can use the GPU to render 2D and 3D graphics in real time. Developers can write shaders to control color, lighting and materials, simulating effects such as refraction in glass and reflections on metal.</p>
+<table><thead><tr><th>Technology</th><th>Capabilities</th><th>Applications</th></tr></thead><tbody><tr><td>HTML, CSS</td><td>Structure, layout and styling</td><td>Posters, responsive pages</td></tr><tr><td>SVG</td><td>Vector paths and shapes</td><td>Icons, logos, illustrations</td></tr><tr><td>Canvas 2D</td><td>Frame-by-frame drawing</td><td>Drawing apps, particles</td></tr><tr><td>JavaScript</td><td>Interaction and state</td><td>Charts, presentations</td></tr><tr><td>WebGL, WebGPU</td><td>Shaders and real-time rendering</td><td>3D demos, materials</td></tr></tbody></table>
+<p>These technologies can work together in a single design. An interactive poster might combine HTML and CSS typography, SVG decoration and a WebGL background. JavaScript can pass the pointer position to both a text animation and a background shader so they respond to the same gesture.</p>
+<figure><a href="../04-layers.webp"><img src="../04-layers.webp" alt="Typography, vector shapes and a rendered background combined in a poster" width="1672" height="941"></a></figure>
+<div class="slide-heading"><h2 id="s4">4. Why HTML works well with AI</h2></div>
+<p>Browsers have supported layout, graphics and interaction for years, but combining those capabilities often requires writing code in several languages. Public documentation, tutorials and examples provide extensive references for coding tools. Designers can now describe the intended result in natural language and have a model write the HTML, CSS and JavaScript.</p>
+<p><strong>Text is easy to edit.</strong> HTML, CSS and JavaScript record structure, appearance and interaction logic as text. AI can read the element hierarchy, the scope of styles and the conditions that trigger interactions to identify the code to change without having to infer those rules from an image.</p>
+<p><strong>Features can be extended.</strong> When existing styles and properties fall short, AI can write custom drawing and interaction logic and expose parameters for designers to adjust. Those extensions can stay in the source file, independent of the controls offered by the original design tool.</p>
+<p><strong>Changes can be verified.</strong> A browser can run the revised code directly. A coding agent with browser access can check layouts at different window sizes, simulate user input and compare the screen before and after an interaction. It can then revise the code and repeat the same checks.</p>
+<figure><a href="../05-feedback.webp"><img src="../05-feedback.webp" alt="A coding agent edits, renders, interacts, captures screenshots and checks the result before revising" width="1672" height="941"></a></figure>
+<p>Coding agents already have tools for editing files, searching code, controlling browsers and comparing screenshots. Using HTML as a design source file lets designers reuse software development tools for revisions, verification and version control.</p>
+<div class="slide-heading"><h2 id="s5">5. Limitations of HTML</h2></div>
+<p><strong>Rendering varies across platforms.</strong> Browser support for web features varies. Fonts and text layout on different operating systems can change line breaks, and device graphics performance affects the smoothness of real-time animation.</p>
+<p><strong>Fine adjustments are less intuitive in code.</strong> Visual editors let designers drag an image while judging the space between it and nearby text. Editing HTML and CSS directly requires first identifying the rules that control the position. The more rules involved, the harder it can be to isolate the right change.</p>
+<p><strong>Drawing methods lack a shared model of design objects.</strong> A red circle might be a CSS square with a 50% border radius, an SVG circle, a Canvas drawing command or a distance calculation in a shader. The first two have corresponding document elements. The other two may retain no independent circle object. Even when the four circles look identical, a visual editor cannot easily offer consistent controls to select, move and resize them.</p>
+<figure><a href="../06-circles.webp"><img src="../06-circles.webp" alt="Four visually identical circles drawn with CSS, SVG, Canvas and a shader" width="1672" height="941"></a></figure>
+<div class="slide-heading"><h2 id="s6">6. Conclusion</h2></div>
+<blockquote>In the age of AI, HTML will become a new kind of design asset.</blockquote>
+<p>It can preserve layout, animation and interaction logic while running directly in a browser.</p>
+<p>For now, HTML is unlikely to replace commercial design tools at the final delivery stage. Its broader potential lies in testing early ideas. With AI, designers can quickly build HTML prototypes, try out alternatives with their teams in a browser and decide which ideas to develop further.</p>
+</article>
+</main>
+</body>
+</html>

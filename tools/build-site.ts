@@ -19,7 +19,7 @@ const siteIcon = iconLink('assets/brand/favicon.svg');
 const readerIcon = iconLink('assets/brand/reader.svg');
 
 // Keep descriptive source folders and stable, numbered public URLs.
-const experimentIds: Record<string, string> = { 'ink-wash': '01', 'book-motion': '02' };
+const experimentIds: Record<string, string> = { 'ink-wash': '01', 'book-motion': '02', 'html-design': '03' };
 function publicPath(path: string) {
   return path
     .replace(/^\/slides\/(\d\d-[^/]+)\/(en\/)?(?:dist\/)?/, '/$2lessons/$1/slides/')

@@ -22,6 +22,7 @@ export function buildHome() {
       switchPath: en ? '../index.html' : 'en/index.html',
       playgroundPath: root + 'lessons/playground/' + index,
       startPath: lessons[0].href,
+      designArticlePath: root + 'experiments/html-design/' + index,
       motionArticlePath: root + 'experiments/book-motion/' + index,
       experimentPath: root + 'experiments/ink-wash/' + index,
     });

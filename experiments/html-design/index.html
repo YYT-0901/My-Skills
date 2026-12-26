@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML：从网页到设计文件</title>
+  <link rel="icon" href="../../assets/brand/favicon.svg">
+  <link rel="stylesheet" href="../../assets/styles/book-article.css">
+  <script defer src="../../assets/scripts/course-language.js"></script>
+  <script defer src="../../assets/scripts/topbar.js"></script>
+<style>
+.deck-link{font-size:.8rem;gap:4px 8px}
+.deck-link time,.reading-time{color:var(--color-lesson-meta);white-space:nowrap}
+.deck-link time::before,.reading-time::before{content:"·";margin-right:8px}
+@media(max-width:365px){.deck-link{column-gap:5px;font-size:.75rem}.deck-link time::before,.reading-time::before{margin-right:5px}}
+.lesson-head+.slide-heading{border:0;margin-top:0;padding-top:0}
+figure img{display:block;width:100%;height:auto;border-radius:8px;cursor:zoom-in}
+table{width:100%;max-width:700px;margin:26px auto;border-collapse:collapse;line-height:1.65;font-size:.96rem}
+td,th{border-bottom:1px solid var(--color-border);text-align:left;padding:12px;overflow-wrap:anywhere}
+th{background:var(--color-hover);font-weight:var(--weight-heading)}
+td:first-child{font-weight:var(--weight-label)}
+@media(max-width:560px){td,th{padding:9px 5px}table{font-size:.82rem}}
+</style>
+</head>
+<body>
+<header class="coursebar">
+  <nav aria-label="课程导航">
+    <span class="brand"><a class="home-icon" href="../../index.html" aria-label="课程首页"><img width="26" height="26" src="../../assets/brand/course-mark.png" alt=""></a><span>给设计师的 Shader 课程</span></span>
+    <a class="language" href="en/index.html" hreflang="en">EN</a>
+  </nav>
+</header>
+<main>
+<article>
+  <header class="lesson-head">
+    <div class="identity">
+      <p class="eyebrow">创意技术实验</p>
+      <h1>HTML：从网页到设计文件</h1>
+      <div class="deck-link"><span class="author"><img src="../../slides/01-what-is-a-shader/assets/presenter.png" alt="">盖文</span><time datetime="2026-12-26">2026年12月26日</time><span class="reading-time">预计阅读 8 分钟</span></div>
+    </div>
+  </header>
+<div class="slide-heading"><h2 id="s1">一、AI 与 HTML</h2></div>
+<p>HTML 最常见的用途是构建网页。随着 AI 编程工具的普及，设计师也开始用 HTML 制作海报、演示文稿和交互动画。这些作品的用途各不相同，但都可以由 AI 生成代码，在浏览器中预览。</p>
+<figure><a href="01-works.webp"><img src="01-works.webp" alt="同一种文件，四种作品" width="1672" height="941"></a></figure>
+<p>在传统的网页设计流程中，设计师通常先完成设计稿，再由开发人员将其转化为 HTML 和 CSS。借助 AI，设计师可以从初稿开始就用 HTML 表达设计，直接在浏览器中查看效果。后续的排版调整、样式修改和交互优化也都可以在这份文件上完成。</p>
+<blockquote>当一份 HTML 文件保留了设计的原始结构，并且是后续修改的基础时，它就承担了设计源文件的作用。</blockquote>
+<div class="slide-heading"><h2 id="s2">二、HTML 与传统设计文件</h2></div>
+<p><a href="https://home.cern/science/computing/the-birth-of-the-web/">1989 年，Tim Berners-Lee 在欧洲核子研究中心（CERN）提出了万维网的构想</a>。万维网最初的目标之一，是方便不同机构的科研人员共享资料。早期的 HTML（超文本标记语言）主要用于标记文档中的标题、段落和链接，由浏览器负责显示。此后，HTML 逐步增加了对图像、音视频和交互内容的支持。不同操作系统上的浏览器遵循同一套公开标准，因而可以呈现同一份文档。</p>
+<p>Photoshop、Illustrator 和 Figma 各自采用不同的数据模型来保存设计。Photoshop 的 PSD 文件可以保留蒙版和调整图层，Illustrator 的 AI 文件可以保留矢量路径和锚点，Figma 文档则可以记录组件与实例之间的关联。设计师重新打开文件时，可以在原有结构上继续编辑。</p>
+<figure><a href="02-tools.webp"><img src="02-tools.webp" alt="设计文件与工具的关系" width="1672" height="941"></a></figure>
+<p>每款设计软件都会预先定义设计元素的类型、属性和可用操作。以 Figma 为例，<a href="https://developers.figma.com/docs/plugins/api/nodes/">开发文档</a>将画布中的图层描述为不同类型的节点。选中一个矩形时，属性面板中的宽度、高度、圆角、填充和描边，都对应着矩形节点的属性。这种明确的对应关系让设计师可以用一致的方式编辑同类元素。</p>
+<p>HTML 的标签和 CSS 的属性同样有明确的定义。它们遵循<a href="https://html.spec.whatwg.org/">公开的 Web 标准</a>，不同开发者可以据此编写生成、编辑和渲染 HTML 的工具。例如，设计师可以用排版工具生成一份 HTML 文件，在代码编辑器中为标题添加动画，再由 AI 调整动画的时长。只要这些工具能正确识别并保留已有的代码，整个过程就可以使用同一份文件。</p>
+<p>一些设计软件也公开了文件格式，例如 Adobe 发布了 <a href="https://www.adobe.com/devnet-apps/photoshop/fileformatashtml/">PSD 文件格式规范</a>。HTML 的另一项优势在于，<strong>浏览器为设计作品提供了广泛可用的跨平台运行环境。</strong> 以交互式产品演示为例，只要所需资源齐全、浏览器支持相关功能，客户就可以直接打开文件，旋转模型，从不同角度查看产品，无须安装制作演示时使用的软件。</p>
+<div class="slide-heading"><h2 id="s3">三、HTML 的设计表达能力</h2></div>
+<figure><a href="03-container.webp"><img src="03-container.webp" alt="HTML 如何承载不同的设计能力" width="1672" height="941"></a></figure>
+<p>HTML 本身是一种标记语言，用来描述标题、段落、图片等内容及其结构。日常所说的 HTML 文件还可以包含 CSS 和 JavaScript。其中，CSS 负责字体、颜色、间距和布局，还可以根据屏幕宽度调整版式，让同一份内容在电脑上分栏显示，在手机上单栏显示。</p>
+<p>浏览器提供了多种绘制二维图形的方式。SVG 以矢量路径和形状描述图形，适合绘制图标、标志和插画。Canvas 2D 则允许程序直接在画布上绘制线条、图像和文字，便于逐帧更新大量图形。</p>
+<p>JavaScript 可以根据用户操作或数据变化更新画面。以交互式图表为例，用户拖动时间轴时，程序会按照选定的时间范围重新计算数据，同时更新曲线、坐标轴和统计数值。</p>
+<p>通过 <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API">WebGL</a> 和 <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API">WebGPU</a>，浏览器还可以调用 GPU 实时渲染二维和三维图形。开发者可以编写着色器（Shader），控制物体表面的颜色、光照和材质表现，模拟玻璃折射、金属反光等视觉效果。</p>
+<table><thead><tr><th>技术</th><th>主要设计能力</th><th>常见应用</th></tr></thead><tbody><tr><td>HTML、CSS</td><td>内容组织、排版、视觉样式</td><td>海报、响应式页面</td></tr><tr><td>SVG</td><td>矢量路径与图形</td><td>图标、标志、插画</td></tr><tr><td>Canvas 2D</td><td>二维绘制与逐帧更新</td><td>手绘画板、粒子动画</td></tr><tr><td>JavaScript</td><td>交互逻辑、状态更新</td><td>交互式图表、演示文稿</td></tr><tr><td>WebGL、WebGPU</td><td>着色器与实时图形渲染</td><td>3D 产品展示、材质模拟</td></tr></tbody></table>
+<p>这些技术可以在同一份设计中组合使用。例如，一张交互海报可以用 HTML 和 CSS 排版文字，用 SVG 绘制装饰图形，用 WebGL 渲染动态背景。JavaScript 可以将指针位置同时传给文字动画和背景着色器，让两者随同一次操作发生变化。</p>
+<figure><a href="04-layers.webp"><img src="04-layers.webp" alt="一张交互海报的技术分层" width="1672" height="941"></a></figure>
+<div class="slide-heading"><h2 id="s4">四、HTML 对 AI 的友好性</h2></div>
+<p>浏览器支持排版、绘图和交互已有多年，但要在一份设计中组合这些能力，往往需要编写多种语言的代码。围绕 Web 标准积累的公开文档、教程和代码示例，为 AI 编程工具提供了丰富的参考。如今，设计师可以用自然语言描述预期效果，由大语言模型编写相应的 HTML、CSS 和 JavaScript。</p>
+<p><strong>文本格式便于编辑。</strong> HTML、CSS 和 JavaScript 以文本形式记录了设计的内容结构、样式和交互逻辑。AI 可以从源码中读取元素之间的层级关系、样式的适用范围以及触发交互的条件，据此定位需要修改的代码，而不必从渲染结果中反推设计规则。</p>
+<p><strong>功能易于扩展。</strong> 当现有的样式和属性无法表达设计需求时，AI 可以编写新的绘制和交互逻辑，并将影响视觉效果的参数开放给设计师调整。这类扩展可以随源文件一起保存，后续编辑也不依赖原设计软件是否提供相应的功能。</p>
+<p><strong>修改结果可以验证。</strong> 浏览器能直接运行修改后的代码。具备浏览器操作能力的 AI 编程助手可以在不同窗口尺寸下检查布局，模拟用户操作，并对比交互前后的画面。发现偏差后，助手可以修改代码，在相同条件下复查，确认问题是否解决。</p>
+<figure><a href="05-feedback.webp"><img src="05-feedback.webp" alt="AI 如何检查一次设计修改" width="1672" height="941"></a></figure>
+<p>上述过程所需的文件编辑、代码检索、浏览器控制和截图对比，都是现有 AI 编程助手（Coding Agent）可以使用的工具。因此，采用 HTML 作为设计源文件时，设计师可以沿用软件开发中已有的工具来修改作品、检查结果和管理版本。</p>
+<div class="slide-heading"><h2 id="s5">五、HTML 的局限性</h2></div>
+<p><strong>跨平台的渲染效果难以完全一致。</strong> 不同浏览器对 Web 特性的支持程度有所差异，操作系统提供的字体和排版方式也会影响文字的宽度与换行位置。对于包含实时动画的设计，设备的图形处理能力还会影响画面的流畅度。</p>
+<p><strong>通过代码微调版式不够直观。</strong> 在可视化设计工具中，设计师可以一边拖动元素，一边观察间距和对齐关系的变化。直接编辑 HTML 和 CSS 时，设计师需要先判断哪些布局规则决定了元素的位置，再调整相应的属性。多条规则共同作用时，定位和修改的成本也随之增加。</p>
+<p><strong>不同绘制方式缺少统一的设计语义。</strong> 同一个红色圆形，可以用 CSS 将正方形的圆角设为 50% 得到，也可以用 SVG 的圆形元素、Canvas 的绘图指令或 Shader 中的距离计算来绘制。前两种方式在文档中有对应的元素，后两种方式则未必保留独立的圆形对象。因此，即使四个圆看起来完全相同，可视化编辑器也很难提供一致的选取、移动和半径调整操作。</p>
+<figure><a href="06-circles.webp"><img src="06-circles.webp" alt="四个一样的圆，四种不同的实现" width="1672" height="941"></a></figure>
+<div class="slide-heading"><h2 id="s6">六、总结</h2></div>
+<blockquote>在 AI 时代，HTML 会成为一种新型的设计资源。</blockquote>
+<p>这类资源既能保存版式、动效和交互逻辑，也能在浏览器中直接运行。</p>
+<p>现阶段，HTML 还难以取代商业设计软件，承担设计工作流中的最终交付任务。但在设计初期，它可以为设计师提供一种更通用的方式来验证想法。借助 AI，设计师可以快速制作 HTML 原型，与团队在浏览器中体验和比较不同方案，再决定哪些值得进一步完善。</p>
+</article>
+</main>
+</body>
+</html>

@@ -15,6 +15,10 @@ const pages: Record<string, Page> = {
       description: 'Gavin builds a board book in Three.js and tries three more ways to animate the same six covers. Scrub the page turn and download the interactive examples.',
     },
   },
+  '/experiments/03/': {
+    zh: { title: 'HTML：从网页到设计文件', description: '从排版、动效到交互，设计师可以借助 AI 将初步想法做成 HTML 原型。本文讨论这种设计文件的表达能力和交付局限。' },
+    en: { title: 'HTML: From Web Pages to Design Files', description: 'How designers can use AI and HTML to test layouts, motion and interactions in a browser, and where the format falls short for final delivery.' },
+  },
   '/experiments/01/': {
     en: {
       title: 'I painted an ink landscape with code and brought it into five design apps',
