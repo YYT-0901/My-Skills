@@ -3,7 +3,7 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 
 const EXPECTED_REPOSITORY = 'YYT-0901/My-Skills';
-const DEFAULT_SITE_ORIGIN = 'https://xiaobai-skills.pages.dev';
+const DEFAULT_SITE_ORIGIN = 'https://my-skills-1pw.pages.dev';
 
 function usage() {
   console.log(`Usage: node .opencode/skills/publish-site/scripts/publish.mjs [--message <text>]

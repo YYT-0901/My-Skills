@@ -2,7 +2,7 @@ import { en as guideEn } from '../src/guide/en.ts';
 import { zh as guideZh } from '../src/guide/zh.ts';
 import { loadSkills } from './skills.ts';
 
-export const origin = (process.env.SITE_ORIGIN || 'https://xiaobai-skills.pages.dev').replace(/\/$/, '');
+export const origin = (process.env.SITE_ORIGIN || 'https://my-skills-1pw.pages.dev').replace(/\/$/, '');
 
 const site = { zh: '小白的技能库', en: "Xiaobai's Skill Library" };
 
