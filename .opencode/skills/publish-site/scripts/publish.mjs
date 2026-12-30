@@ -37,12 +37,15 @@ function capture(command, args, cwd) {
 }
 
 function run(command, args, cwd, options = {}) {
-  const result = spawnSync(command, args, {
-    cwd,
-    stdio: 'inherit',
-    shell: process.platform === 'win32' && command === 'npm',
-    ...options,
-  });
+  // npm is a .cmd shim on Windows; invoke it through cmd.exe without enabling shell args.
+  const result =
+    process.platform === 'win32' && command === 'npm'
+      ? spawnSync(process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', `${command} ${args.join(' ')}`], {
+          cwd,
+          stdio: 'inherit',
+          ...options,
+        })
+      : spawnSync(command, args, { cwd, stdio: 'inherit', ...options });
   if (result.error) throw result.error;
   if (result.status !== 0) {
     throw new Error(`${command} ${args.join(' ')} exited with code ${result.status ?? 'unknown'}`);
