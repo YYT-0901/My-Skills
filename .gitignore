@@ -7,23 +7,18 @@ __pycache__/
 *.py[cod]
 .venv/
 
-# Recordings and slide videos stay local. Published clips are served from R2.
-*.[mM][pP]4
-*.[mM][oO][vV]
-
-# Local logo explorations
-/assets/brand/concepts/
-
-# The lesson pages load slides/NN-slug/dist/ directly, so keep those bundles.
-
-# Generated browser scripts, Three.js license, and shared styles
+# Generated browser scripts and ZIP downloads
 /assets/scripts/
 /assets/downloads/
 /assets/styles/
 
-# Generated homepages
+# Generated homepages, guide and skill articles
 /index.html
 /en/index.html
+/guide/index.html
+/en/guide/index.html
+/skills/*/index.html
+/skills/*/en/
 
-# Static Vercel build
+# Static Cloudflare Pages build
 /site-dist/

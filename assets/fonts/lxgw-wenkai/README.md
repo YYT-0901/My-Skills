@@ -1,1 +1,0 @@
-The ink-wash experiment uses a web-only subset of [LXGW WenKai Regular](https://github.com/lxgw/LxgwWenKai), distributed with the included OFL.txt. The numbered lessons use the shared fonts in `src/fonts.css`.

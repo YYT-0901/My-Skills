@@ -1,35 +1,52 @@
-import { buildBookArticle } from './build-book-article.ts';
-import { buildMotionDownloads } from './build-motion.ts';
-import { buildHome } from './build-home.ts';
-import { copyFileSync, readdirSync, readFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { extname } from 'node:path';
 import { build } from 'esbuild';
+import { buildGuide } from './build-guide.ts';
+import { buildHome } from './build-home.ts';
+
+const scripts = 'assets/scripts';
+const styles = 'assets/styles';
+
+// Generated assets are rebuilt from src so stale files never leak into site-dist.
+rmSync(scripts, { recursive: true, force: true });
+rmSync(styles, { recursive: true, force: true });
+mkdirSync(scripts, { recursive: true });
+mkdirSync(styles, { recursive: true });
 
 // Classic scripts keep local file previews working. The hero lazy-loads Three.js.
-const outdir = 'assets/scripts';
 await build({
   entryPoints: {
-    'course-analytics': 'src/analytics.ts',
     'course-language': 'src/language.ts',
-    motion: 'src/motion.ts',
-    topbar: 'src/topbar.ts',
+    'site-analytics': 'src/analytics.ts',
+    skills: 'src/skills.ts',
     'home-hero': 'src/home/hero.ts',
   },
-  outdir,
+  outdir: scripts,
   bundle: true,
   format: 'iife',
   banner: { js: '// Generated from src by npm run pages.' },
 });
 
-// Only the local preview needs inline textures. Hidden files stay out of site-dist.
+const mime: Record<string, string> = {
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.svg': 'image/svg+xml',
+};
+// Only the local preview needs inline artwork. Hidden files stay out of site-dist.
 const localArt = Object.fromEntries(
-  readdirSync('assets/books').filter(name => name.endsWith('.webp')).map(name => [
-    name, 'data:image/webp;base64,' + readFileSync('assets/books/' + name, 'base64'),
-  ]),
+  readdirSync('assets/skills')
+    .filter(name => extname(name).toLowerCase() in mime)
+    .map(name => [
+      name,
+      `data:${mime[extname(name).toLowerCase()]};base64,` + readFileSync('assets/skills/' + name, 'base64'),
+    ]),
 );
 for (const local of [false, true]) {
   await build({
     entryPoints: ['src/home/book.ts'],
-    outfile: outdir + (local ? '/.book-3d.local.js' : '/book-3d.min.js'),
+    outfile: scripts + (local ? '/.book-3d.local.js' : '/book-3d.min.js'),
     globalName: 'CourseBook',
     bundle: true,
     format: 'iife',
@@ -38,30 +55,32 @@ for (const local of [false, true]) {
   });
 }
 
-copyFileSync('node_modules/three/LICENSE', outdir + '/three-LICENSE.txt');
+copyFileSync('node_modules/three/LICENSE', scripts + '/three-LICENSE.txt');
 
-// Keep the original MiSans unicode ranges so browsers fetch only matching slices.
+// Bundle the pixel display face; Chinese text falls back to system fonts.
 await build({
   entryPoints: ['src/fonts.css'],
-  outdir: 'assets/styles',
+  outdir: styles,
   assetNames: 'fonts/[name]-[hash]',
   bundle: true,
   minify: true,
   loader: { '.woff2': 'file' },
 });
-for (const family of ['plus-jakarta-sans', 'jetbrains-mono']) {
-  copyFileSync(`node_modules/@fontsource-variable/${family}/LICENSE`, `assets/styles/fonts/${family}-LICENSE.txt`);
-}
-copyFileSync('node_modules/@luzixu/mi-sans/LICENSE.pdf', 'assets/styles/fonts/MiSans-LICENSE.pdf');
+copyFileSync('node_modules/@fontsource-variable/pixelify-sans/LICENSE', `${styles}/fonts/pixelify-sans-LICENSE.txt`);
 
 // Preserve shared @imports and resolve font and artwork URLs from assets/styles/.
 await build({
-  entryPoints: ['src/styles/*.css'],
-  outdir: 'assets/styles',
+  entryPoints: [
+    'src/styles/home.css',
+    'src/styles/skill.css',
+    'src/styles/lesson.css',
+    'src/styles/coursebar.css',
+    'src/styles/theme.css',
+  ],
+  outdir: styles,
   bundle: false,
   minify: true,
 });
 
-buildHome();
-await buildMotionDownloads(localArt);
-buildBookArticle();
+await buildHome();
+await buildGuide();

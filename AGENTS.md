@@ -1,31 +1,30 @@
-# Shader course
+# Skill library
 
-This project adapts the numbered lessons from `../shader-tutorial/courseNN/` into Chinese articles. Keep the original lesson numbers. Standalone practical lessons are outside this collection. Use [Lesson 5](lessons/05-animation-and-interaction/) as a working example of the article layout and embedded deck.
+This repository is a bilingual site for downloadable Agent Skills. The site contains the homepage, a shared usage guide, skill articles, generated styles and scripts, and ZIP downloads.
 
-## Slides and narration
+## Skill packages and articles
 
-- Read the original deck and its navigation code before outlining the article. Keep the original slide titles and order. Give each narrated slide one section, with the slide first and its matching narration directly underneath. Keep successive reveals on the same slide.
-- Use the author’s captions when available. Otherwise, look for the supplied recording in the project root or lesson folders and transcribe it locally. If neither captions nor a recording is available, ask the author for the video before drafting prose. A planning script can help check terminology, but it does not establish what the author said.
-- Match speech to what is shown in the recording. If the recording opens on the first demo, use the original cover in the header without inventing a separate cover narration. Respect lesson-specific requests to omit a slide.
-- Preserve the author’s Chinese voice, examples, sequence, and values. Join short caption lines into paragraphs and lightly clean up repetitions, punctuation, and recognition errors. Check GLSL identifiers and numeric values against the slide code. Keep timestamps, recording cues, transcript labels, and links to raw audio or timestamped transcripts out of the reader-facing page and deck.
+- Put the complete, self-contained skill package in `skill-sources/<slug>/`. The ZIP is built from this folder and must not require files outside it.
+- Author metadata in `skills/<slug>/meta.ts` and both languages in `skills/<slug>/zh.ts` and `skills/<slug>/en.ts`. Use the types in `tools/skill-types.ts`; keep both languages structurally identical.
+- Keep articles practical and concrete: what the skill does and does not fit, commands, parameters, generated structure, workflow, stack, verification, FAQ and download contents. Match commands, paths, flags, versions and values to the actual skill package. Do not repeat installation or invocation instructions in each skill article; point to the shared usage guide at `guide/` (Chinese) or `en/guide/` (English) instead.
+- Use Markdown backticks for literal commands, paths, identifiers and short expressions; the renderer converts them to `<code>`. Use **strong emphasis** sparingly for key ideas. Do not add raw HTML to copy strings except the homepage hero title.
+- Keep Chinese and English in the same order with matching section anchors: `capabilities`, `quickstart`, `usage`, `structure`, `workflow`, `stack`, `verify`, `faq`, `download`.
+- Use Xiaobai for the English byline and 小白 for Chinese. Release dates use `YYYY-MM`; bump the version when the skill package changes.
 
 ## Page and interactions
 
-- In English and Chinese lesson narration, wrap literal shader identifiers, types, function calls, and short expressions in Markdown backticks. For example, write “Call `length(uv)`” or “调用 `length(uv)`”. Keep ordinary terms such as “distance” and “距离” in the reading font. Render backticks as `<code>` and reuse the shared `article > p code` style in `src/styles/lesson.css` for both languages.
-- In both article languages, use Markdown **strong emphasis** (e.g. `**the distance to the center**`) for a few phrases that explain a core idea or connect a parameter to a visible result. Select corresponding ideas in each language using the author’s existing wording. Keep emphasis sparse and use the shared article style. Highlight each direct question in the narration, including its question mark, with the same strong emphasis. Leave literal code in backticks.
-- Keep article Markdown, pages, and covers in `lessons/NN-slug/` and slide decks in `slides/NN-slug/`. Use each directory’s `en/` subdirectory for English. Link to decks from Markdown using relative paths. The publisher preserves the original public deck URLs. Keep section anchors aligned across languages.
-
-- Use the shared sticky course bar on both languages. Lesson links keep the selected language, and the language switch preserves the section. Use Gavin for the English byline and 盖文 for Chinese.
-- Reuse `src/styles/lesson.css`. Keep the original cover, lesson number and title, small avatar and author name 盖文, one 打开完整课件 link in the header, and a collapsible 本课目录. Keep slide numbers, headings, and responsive slide dimensions consistent with the other articles. Omit per-section deck links from the rendered page.
-- Open each embed on its assigned slide and keep it there so the narration stays paired with the visual. Preserve the original within-slide reveals, pointer tracking, sliders, code editing, and shader execution wherever the deck provides them. The complete deck must still navigate normally.
-- Show the shared animated cursor hint beside slides where clicking the background reveals another step. Use the still cursor for reduced motion. Static slides, automatic animation, and slides operated only through a slider or button do not need a background-click hint.
+- Keep the original site layout and typography: the homepage uses `src/styles/home.css` (paper hero, 3D book stage, shelf and feature row) with `coursebar.css` and `theme.css`; skill articles reuse the original lesson card, cover header, contents accordion and 700px prose column from `src/styles/lesson.css`, with skill-only additions in `src/styles/skill.css`. Keep responsive layouts and reduced-motion behavior.
+- The language switch preserves the current section via the URL hash. `src/skills.ts` also powers copy buttons, the live command builder (`#b-target`, `#b-name`, `#b-group`, `#b-package`, `#b-java`, `#b-modules`, `#b-dry`, `#b-output`) and the contents scroll spy.
+- The shared usage guide is authored in `src/guide/zh.ts` and `src/guide/en.ts`, rendered by `tools/build-guide.ts` to `guide/index.html` and `en/guide/index.html`, and linked from the homepage feature card and each skill article. Keep both languages structurally identical with matching section anchors.
+- Skill page source is generated under `skills/<slug>/index.html` and `skills/<slug>/en/index.html`; these files are ignored. In `site-dist`, English skill pages move to `/en/skills/<slug>/` and their links are rewritten. All downloads use `a[download][data-skill]`. The homepage top bar has no ZIP download link; downloads live on skill articles.
+- Update homepage copy in `src/home/zh.json` and `src/home/en.json`, and markup in `src/home/template.html`. Homepage skill cards come from `skills/*/meta.ts`; `src/home/zh.json` and `en.json` must keep the same keys.
 
 ## Build and check
 
-- Edit homepage markup in `src/home/template.html` and text in `src/home/zh.json` and `src/home/en.json`. Run `npm run pages` to regenerate both ignored homepage files.
-- Run `npm run pages` before the first preview and after changing browser scripts or shared CSS. Edit shared styles in `src/styles/`. The build generates `assets/styles/` and `assets/scripts/`.
-
-- Edit the article in `lessons/NN-slug/README.md`. Run `npm run lessons -- NN` to rebuild both languages with `tools/build-lessons.ts`. Run `npm run lessons` after adding a lesson or changing a title to refresh all navigation. When changing a compiled deck, edit its source and rebuild the bundled HTML too. For a new lesson, add the article, Markdown, and full-deck links to the root README.
-- Use the shared typography in `src/fonts.css` for course pages. Plus Jakarta Sans covers Latin text, Xiaomi MiSans VF covers Chinese, and JetBrains Mono covers code. Run `npm run pages` after changing the shared styles.
-- Open the rendered article locally. Check the section order, matching text, contents links, and full-deck link. Exercise the interactions the lesson actually teaches, including the last reveal in an embed and any Run Shader button. Give the author a direct preview link and identify whether the wording came from supplied captions or a transcription.
-- Keep raw recordings out of the published assets. Clean up temporary audio, frames, transcripts, and build tooling created for the task. Remove the author’s copied video when asked, and limit removal to the specified project copy.
+- `npm run skills` builds deterministic ZIPs into `assets/downloads/` and renders both languages for every `skills/<slug>/` folder. Pass slugs to rebuild only those: `npm run skills -- springboot-monolith`.
+- `npm run pages` bundles browser scripts into `assets/scripts/`, fonts and CSS into `assets/styles/`, and generates `index.html`, `en/index.html`, `guide/index.html` and `en/guide/index.html`. Run it after changing any `src/` script, style, homepage copy or guide copy.
+- `npm run build` runs `skills`, then `pages`, then `tools/build-site.ts`, which writes only the public files to `site-dist/` and regenerates SEO metadata, `sitemap.xml` and `robots.txt`.
+- `npm run typecheck` must pass. New `.ts` files use explicit `.ts` extensions on imports and `import type` for type-only imports.
+- Preview with a local static server, e.g. `python -m http.server 8000`, from the repository root. Check `/`, `/en/`, `/guide/`, `/en/guide/`, `/skills/<slug>/` and `/skills/<slug>/en/` locally (the `site-dist` build uses `/en/guide/` and `/en/skills/<slug>/`). Exercise copy buttons, the command builder, the language switch hash, download links and the ZIP contents.
+- To add a skill, add `skill-sources/<slug>/` and `skills/<slug>/{meta,zh,en}.ts`, add its README row, then run `npm run build`. No build files need editing for additional skills.
+- Keep temporary recordings, raw audio, frames and preview downloads out of the repository. `assets/downloads/`, generated pages and `site-dist/` are git-ignored.

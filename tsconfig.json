@@ -10,5 +10,24 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["tools/*.ts", "src/**/*.ts"]
+  "include": [
+    "tools/skill-types.ts",
+    "tools/skills.ts",
+    "tools/zip.ts",
+    "tools/article.ts",
+    "tools/skill-page.ts",
+    "tools/guide-types.ts",
+    "tools/guide-page.ts",
+    "tools/build-skills.ts",
+    "tools/build-guide.ts",
+    "tools/build-home.ts",
+    "tools/build-pages.ts",
+    "tools/build-site.ts",
+    "tools/seo.ts",
+    "src/guide/zh.ts",
+    "src/guide/en.ts",
+    "src/skills.ts",
+    "src/language.ts",
+    "src/analytics.ts"
+  ]
 }

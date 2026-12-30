@@ -1,8 +1,8 @@
 (() => {
   if (window.self !== window.top || location.protocol === 'file:') return;
 
-  const key = 'course.language';
-  document.addEventListener('click', (event) => {
+  const key = 'skill.language';
+  document.addEventListener('click', event => {
     if (!(event.target instanceof Element)) return;
     const link = event.target.closest<HTMLAnchorElement>('a.language[hreflang]');
     if (!link || event.defaultPrevented) return;
@@ -14,7 +14,7 @@
   });
 
   if (location.pathname !== '/' && location.pathname !== '/index.html') return;
-  // Returning from a Chinese lesson or switching back from English is explicit.
+  // Returning from another page or switching back is an explicit choice.
   if (document.referrer && new URL(document.referrer).origin === location.origin) return;
 
   let preferred = navigator.languages?.[0] || navigator.language;

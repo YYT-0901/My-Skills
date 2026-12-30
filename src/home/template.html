@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{course}}</title>
+  <title>{{pageTitle}}</title>
+  <meta name="description" content="{{metaDescription}}">
   {{^en}}
   <script src="{{{root}}}assets/scripts/course-language.js"></script>
   {{/en}}
@@ -18,68 +19,44 @@
   <header class="coursebar">
       <nav aria-label="{{navigation}}">
         <span class="brand">
-          <a class="home-icon" href="index.html" aria-label="{{homepage}}"><img width="26" height="26" src="{{{root}}}assets/brand/course-mark.png" alt=""></a>
-          <span>{{course}}</span>
+          <a class="home-icon" href="index.html" aria-label="{{homepage}}"><img width="26" height="26" src="{{{root}}}assets/brand/skills-mark.svg" alt=""></a>
+          <span>{{siteName}}</span>
         </span>
-        <a class="playground-nav" target="_blank" rel="noopener" href="{{{playgroundPath}}}"{{#en}} lang="en"{{/en}}>{{playground}}</a>
-        <span class="rule"></span>
         <a class="language" href="{{{switchPath}}}" hreflang="{{otherLang}}" aria-label="{{switchLabel}}">
           <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
           <span lang="{{otherLang}}">{{switchText}}</span>
         </a>
-        <a class="github-link" target="_blank" rel="noopener" href="https://github.com/zhiyuang/shader-for-designers" aria-label="{{github}}" title="{{github}}"><img src="{{{root}}}assets/brand/github.svg" width="18" height="18" alt=""></a>
+        <a class="github-link" target="_blank" rel="noopener" href="https://github.com/YYT-0901/My-Skills" aria-label="{{github}}" title="{{github}}"><img src="{{{root}}}assets/brand/github.svg" width="18" height="18" alt=""></a>
       </nav>
     </header>
   <main>
     <div class="folio">
       <div class="folio-copy">
-        <h1 class="folio-title" lang="en">Shader<img src="{{{root}}}assets/books/solids.svg" alt=""> <span>for <span class="marked">Designers<svg aria-hidden="true" viewBox="0 0 350 20" preserveAspectRatio="none"><path d="M4 15Q125 -1 343 8Q220 6 15 17M23 17Q168 5 330 12"/></svg></span></span></h1>
+        <h1 class="folio-title" lang="en">Agent<img src="{{{root}}}assets/books/solids.svg" alt=""> <span><span class="marked">Skills<svg aria-hidden="true" viewBox="0 0 350 20" preserveAspectRatio="none"><path d="M4 15Q125 -1 343 8Q220 6 15 17M23 17Q168 5 330 12"/></svg></span></span></h1>
         <p class="folio-description">{{description}}</p>
         <a class="folio-start" {{#en}}lang="en" {{/en}}href="{{{startPath}}}"><span class="folio-start-label">{{start}} <span aria-hidden="true">→</span></span></a>
       </div>
       <div class="folio-stage" role="img" aria-label="{{book}}">
-        <img class="folio-poster" src="{{{root}}}assets/books/wireframe-cover.webp" alt="">
+        <img class="folio-poster" src="{{{root}}}{{{heroPoster}}}" alt="">
       </div>
     </div>
     <div class="shelf-heading" aria-hidden="true"><span>{{shelf}}</span></div>
     <ol class="shelf" aria-label="{{shelf}}">
-      {{#lessons}}
+      {{#skills}}
       <li><a class="entry" href="{{{href}}}">
         <span class="label">{{label}}</span><h2>{{title}}</h2>
-        <img class="book book-{{id}}" src="{{{root}}}assets/books/{{id}}.webp" width="600" height="900" alt="{{cover}}" aria-hidden="true">
+        <img class="book book-{{id}}" src="{{{root}}}{{{cover}}}" width="600" height="900" alt="{{alt}}" aria-hidden="true">
         <p>{{summary}}</p>
       </a></li>
-      {{/lessons}}
+      {{/skills}}
     </ol>
-    <a class="experiment" href="{{{designArticlePath}}}">
-      <img src="{{{root}}}experiments/html-design/03-container.webp" width="1672" height="941" loading="lazy" alt="">
+    <a class="experiment" href="{{{featureHref}}}">
+      <img src="{{{root}}}{{{featureCover}}}" width="960" height="540" loading="lazy" alt="{{feature.alt}}">
       <div>
-        <span class="label">{{experimentLabel}}</span>
-        <h2>{{designArticleTitle}}</h2>
-        <p>{{designArticleSummary}}</p>
-        <span class="read-link">{{read}} <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="experiment" href="{{{motionArticlePath}}}">
-      <span class="cover-fan" aria-hidden="true">
-        <img src="{{{root}}}assets/books/02.webp" width="600" height="900" loading="lazy" alt="">
-        <img src="{{{root}}}assets/books/03.webp" width="600" height="900" loading="lazy" alt="">
-        <img src="{{{root}}}assets/books/05.webp" width="600" height="900" loading="lazy" alt="">
-      </span>
-      <div>
-        <span class="label">{{experimentLabel}}</span>
-        <h2>{{motionArticleTitle}}</h2>
-        <p>{{motionArticleSummary}}</p>
-        <span class="read-link">{{read}} <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="experiment" href="{{{experimentPath}}}">
-      <img src="{{{root}}}experiments/ink-wash/original.webp" width="960" height="960" loading="lazy" alt="{{experimentAlt}}">
-      <div>
-        <span class="label">{{experimentLabel}}</span>
-        <h2>{{experimentTitle}}</h2>
-        <p>{{experimentSummary}}</p>
-        <span class="read-link">{{read}} <span aria-hidden="true">→</span></span>
+        <span class="label">{{feature.label}}</span>
+        <h2>{{feature.title}}</h2>
+        <p>{{feature.summary}}</p>
+        <span class="read-link">{{feature.read}} <span aria-hidden="true">→</span></span>
       </div>
     </a>
   </main>

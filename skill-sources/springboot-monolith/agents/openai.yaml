@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spring Boot 单体多模块脚手架"
+  short_description: "生成标准 Spring Boot 单体工程，在同一源码目录下按业务包组织模块"
+  default_prompt: "请用 $springboot-monolith 初始化 Spring Boot 单体项目，在同一个 Java 根包下创建公共包、用户模块和订单模块，并验证启动。"

@@ -5,15 +5,13 @@
     "node": ">=22.16"
   },
   "scripts": {
-    "lessons": "node --experimental-strip-types tools/build-lessons.ts",
+    "skills": "node --experimental-strip-types tools/build-skills.ts",
     "pages": "node --experimental-strip-types tools/build-pages.ts",
-    "build": "npm run pages && npm run lessons && node --experimental-strip-types tools/build-site.ts",
+    "build": "npm run skills && npm run pages && node --experimental-strip-types tools/build-site.ts",
     "typecheck": "tsc --noEmit --skipLibCheck false"
   },
   "devDependencies": {
-    "@fontsource-variable/jetbrains-mono": "5.3.1",
-    "@fontsource-variable/plus-jakarta-sans": "5.3.1",
-    "@luzixu/mi-sans": "0.1.2",
+    "@fontsource-variable/pixelify-sans": "6.0.0",
     "@types/mustache": "4.2.6",
     "@types/node": "22.15.21",
     "@types/three": "0.182.0",

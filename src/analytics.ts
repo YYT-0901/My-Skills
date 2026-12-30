@@ -1,35 +1,23 @@
-declare global {
-  interface Window {
-    courseAnalytics?: {
-      editedShaderRun(preset: { experiment?: string; folder?: string }, result: 'ok' | 'error'): void;
-    };
-  }
-}
-
 // Public PostHog project settings. Empty values keep analytics disabled.
 (() => {
-  const projectToken = 'phc_ut6W4zDZHmmvRP82r98omWTSuQewGh9uxGwm7KnRkuR7';
+  const projectToken = 'phc_ut6W4zDZHmmvRP82r98omWTSuQewGh9uxgwm7KnRkuR7';
   const ingestHost = 'https://us.i.posthog.com';
-  if (!projectToken || !ingestHost || location.hostname !== 'shaders.work' || window.self !== window.top)
-    return;
-
+  const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!projectToken || !ingestHost || !canonical || new URL(canonical.href).origin !== location.origin || window.self !== window.top) return;
   if (document.documentElement.dataset.redirecting) return;
+
   const language = document.documentElement.lang;
   const path = location.pathname.replace(/\/index\.html$/, '/').replace(/^\/en(?=\/|$)/, '').replace(/\/$/, '');
-  const playground = path === '/playground' || path === '/lessons/playground' || path === '/lessons/playground/en';
-  if (playground && language !== 'en' && new URLSearchParams(location.search).get('lang') === 'en') return;
-
-  const lesson = path.match(/^\/lessons\/(\d+)(?:-[^/]+)?(?:\/en)?$/);
-  const experiment = path.match(/^\/experiments\/(\d+)$/);
+  const skill = path.match(/^\/skills\/([a-z0-9-]+)$/);
   const page = {
     language,
     page_path: location.pathname,
     $pathname: location.pathname,
     $current_url: location.origin + location.pathname,
-    ...(lesson && { lesson_number: lesson[1] }),
-    ...(experiment && { experiment_number: experiment[1] }),
+    ...(skill && { skill_slug: skill[1] }),
   };
-  const visitorKey = 'course.analytics.visitor';
+
+  const visitorKey = 'skill.analytics.visitor';
   let visitorId: string;
   try {
     visitorId = localStorage.getItem(visitorKey) || crypto.randomUUID();
@@ -45,7 +33,6 @@ declare global {
       distinct_id: visitorId,
       properties: { ...page, $process_person_profile: false, ...properties },
     };
-    // A small keepalive request also works when a link navigates the current tab.
     fetch(new URL('/i/v0/e/', ingestHost), {
       method: 'POST',
       body: JSON.stringify(payload),
@@ -58,38 +45,20 @@ declare global {
 
   capture('$pageview');
   if (!path) capture('homepage_viewed');
-  if (lesson) capture('lesson_viewed');
-  if (experiment) capture('experiment_viewed');
-  if (path === '/motion') capture('motion_viewed');
-  if (playground) {
-    const referrer = document.referrer ? new URL(document.referrer) : null;
-    const entrySource = !referrer ? 'direct_or_unknown' : referrer.origin === location.origin ? 'internal' : 'external';
-    capture('playground_viewed', { entry_source: entrySource });
-  }
+  if (skill) capture('skill_viewed', { skill_slug: skill[1] });
 
-  function trackCourseLink(event: MouseEvent) {
+  document.addEventListener('click', event => {
     if (!(event.target instanceof Element)) return;
-    if (event.type === 'auxclick' && event.button !== 1) return;
-    const link = event.target.closest<HTMLAnchorElement>('a[download]');
-    const motion = link?.pathname.match(/^\/assets\/downloads\/(bookshelf|arc-carousel|stacked-cards)\.html$/);
-    if (motion) {
-      capture('motion_downloaded', { motion_id: motion[1] });
-    } else if (event.target.closest('.github-link')) {
-      capture('github_clicked');
-    } else if (lesson && event.target.closest('.playground-nav, .playground-link')) {
-      capture('playground_opened');
+    const download = event.target.closest<HTMLAnchorElement>('a[download][data-skill]');
+    if (download) {
+      capture('skill_downloaded', { skill_slug: download.dataset.skill });
+      return;
     }
-  }
-  document.addEventListener('click', trackCourseLink);
-  document.addEventListener('auxclick', trackCourseLink);
+    if (event.target.closest('.github-link, .footer-links a[href*="github.com"]')) capture('github_clicked');
+  });
 
-  window.courseAnalytics = {
-    editedShaderRun(preset, result) {
-      capture('edited_shader_run', {
-        example_id: preset.experiment || preset.folder,
-        lesson_number: preset.folder?.slice(0, 2),
-        compile_result: result,
-      });
-    },
-  };
+  window.addEventListener('skill:copy', event => {
+    const detail = (event as CustomEvent<{ kind?: string }>).detail;
+    capture('command_copied', { copy_source: detail?.kind ?? 'page' });
+  });
 })();

@@ -1,105 +1,80 @@
-<img src="assets/brand/course-mark.png" width="64" height="64" alt="Shader for Designers course logo">
+<img src="assets/brand/skills-mark.svg" width="64" height="64" alt="Xiaobai's Skill Library mark">
 
-# Shader for Designers
+# Xiaobai's Skill Library
 
-[English](#shader-for-designers) · [简体中文](#中文说明)
+[English](#xiaobais-skill-library) · [简体中文](#小白的技能库)
 
-A bilingual course by Gavin (盖文) for designers learning GLSL. Across six lessons, you go from coloring a pixel to animating a wave of dots. Each article pairs an original slide with the explanation for that slide. You can click through its reveals, open the full deck, or edit the shader in the playground.
+A bilingual library of downloadable Agent Skills by Xiaobai (小白). Each skill ships as a self-contained ZIP with a `SKILL.md`, scripts and templates, paired with an article that explains what it does, how to use it, what it generates and how to verify the result. Downloading, installing and invoking skills is covered once in the shared [usage guide](https://xiaobai-skills.pages.dev/guide/).
 
-[Start the course in English](https://shaders.work/en/) · [中文课程首页](https://shaders.work/) · [Open the playground](https://shaders.work/en/playground/)
+[Chinese homepage](https://xiaobai-skills.pages.dev/) · [English homepage](https://xiaobai-skills.pages.dev/en/) · [Usage guide](https://xiaobai-skills.pages.dev/en/guide/)
 
-## Lessons
+## Skills
 
-The article links open the published course. The source and deck links point to the files in this repository.
-
-| Lesson | Articles | Markdown source | Full slide decks |
-| --- | --- | --- | --- |
-| 01 · What Is a Shader? | [中文](https://shaders.work/lessons/01/) · [EN](https://shaders.work/en/lessons/01/) | [中文](lessons/01-what-is-a-shader/README.md) · [EN](lessons/01-what-is-a-shader/en/README.md) | [中文](slides/01-what-is-a-shader/index.html) · [EN](slides/01-what-is-a-shader/en/index.html) |
-| 02 · Coordinates and Color | [中文](https://shaders.work/lessons/02/) · [EN](https://shaders.work/en/lessons/02/) | [中文](lessons/02-coordinates-and-color/README.md) · [EN](lessons/02-coordinates-and-color/en/README.md) | [中文](slides/02-coordinates-and-color/dist/index.html) · [EN](slides/02-coordinates-and-color/en/index.html) |
-| 03 · Drawing a Circle | [中文](https://shaders.work/lessons/03/) · [EN](https://shaders.work/en/lessons/03/) | [中文](lessons/03-draw-a-circle/README.md) · [EN](lessons/03-draw-a-circle/en/README.md) | [中文](slides/03-draw-a-circle/index.html) · [EN](slides/03-draw-a-circle/en/index.html) |
-| 04 · Radial Gradients and Feathering | [中文](https://shaders.work/lessons/04/) · [EN](https://shaders.work/en/lessons/04/) | [中文](lessons/04-radial-gradients-and-feathering/README.md) · [EN](lessons/04-radial-gradients-and-feathering/en/README.md) | [中文](slides/04-radial-gradients-and-feathering/dist/index.html) · [EN](slides/04-radial-gradients-and-feathering/en/index.html) |
-| 05 · Animation and Interaction | [中文](https://shaders.work/lessons/05/) · [EN](https://shaders.work/en/lessons/05/) | [中文](lessons/05-animation-and-interaction/README.md) · [EN](lessons/05-animation-and-interaction/en/README.md) | [中文](slides/05-animation-and-interaction/index.html) · [EN](slides/05-animation-and-interaction/en/index.html) |
-| 06 · Dot Patterns | [中文](https://shaders.work/lessons/06/) · [EN](https://shaders.work/en/lessons/06/) | [中文](lessons/06-dot-patterns/README.md) · [EN](lessons/06-dot-patterns/en/README.md) | [中文](slides/06-dot-patterns/index.html) · [EN](slides/06-dot-patterns/en/index.html) |
-| 07 · Grainy Gradient | [中文](https://shaders.work/lessons/07/) · [EN](https://shaders.work/en/lessons/07/) | [中文](lessons/07-grainy-gradient/README.md) · [EN](lessons/07-grainy-gradient/en/README.md) | [中文](slides/07-grainy-gradient/index.html) · [EN](slides/07-grainy-gradient/en/index.html) |
-| 08 · Flowing Gradient | [中文](https://shaders.work/lessons/08/) · [EN](https://shaders.work/en/lessons/08/) | [中文](lessons/08-flowing-gradient/README.md) · [EN](lessons/08-flowing-gradient/en/README.md) | [中文](slides/08-flowing-gradient/dist/index.html) · [EN](slides/08-flowing-gradient/en/dist/index.html) |
-
-## Try a shader
-
-Open the playground from a lesson to load its example. Edit the GLSL in the code panel and select **Run shader** to see the result. The example menu also includes standalone experiments with mesh gradients, moiré patterns, and paper creases. The preview uses WebGL 2.
-
-[English playground](https://shaders.work/en/playground/) · [中文动手试一试](https://shaders.work/playground/)
+| Skill | Summary | Article | Download | Source |
+| --- | --- | --- | --- | --- |
+| `springboot-monolith` v1.0.0 | Generate or resume a Spring Boot 3.5.4 monolith with one POM, one entry point and domain-based packages | [中文](https://xiaobai-skills.pages.dev/skills/springboot-monolith/) · [EN](https://xiaobai-skills.pages.dev/en/skills/springboot-monolith/) | [ZIP](https://xiaobai-skills.pages.dev/assets/downloads/springboot-monolith.zip) | [skill-sources/springboot-monolith](skill-sources/springboot-monolith) |
+| `animated-diagram` v1.0.0 | Turn a codebase, deployment topology or workflow into an interactive animated SVG diagram with perspective filters and SVG / 2x PNG export | [中文](https://xiaobai-skills.pages.dev/skills/animated-diagram/) · [EN](https://xiaobai-skills.pages.dev/en/skills/animated-diagram/) | [ZIP](https://xiaobai-skills.pages.dev/assets/downloads/animated-diagram.zip) | [skill-sources/animated-diagram](skill-sources/animated-diagram) |
 
 ## Run locally
 
-Use Node.js 22.16 or later and Python 3. From the repository root, install dependencies, build the site, and start the local server.
+Use Node.js 22.16 or later. From the repository root:
 
 ```sh
 npm ci
 npm run build
-python3 -m http.server 8000
+python -m http.server 8000
 ```
 
-Open [the Chinese homepage](http://localhost:8000/) or [the English homepage](http://localhost:8000/en/). No API keys are needed. Lesson 1 streams its four video clips from Cloudflare R2 at `media.shaders.work`, so playback needs an internet connection. Posters and English captions are served with the site.
+Open [the Chinese homepage](http://localhost:8000/) or [the English homepage](http://localhost:8000/en/). Skill articles are available at `http://localhost:8000/skills/<slug>/` and `http://localhost:8000/skills/<slug>/en/`; the usage guide is at `http://localhost:8000/guide/` and `http://localhost:8000/en/guide/`.
 
-The site uses Plus Jakarta Sans, Xiaomi [MiSans VF](https://hyperos.mi.com/font/zh/) and JetBrains Mono. The page build bundles the fonts and their licenses in `assets/styles/fonts/`. MiSans loads by Unicode range.
+No API keys are needed. The handheld-style skin uses Pixelify Sans for Latin headings and labels, Chinese system UI fonts for body copy, and Consolas or Cascadia Mono for code. The build bundles the pixel font and its license into `assets/styles/fonts/`.
 
-## Edit the course
+## Edit the site
 
-- **Lesson articles** live in `lessons/NN-slug/` and **slide decks** in `slides/NN-slug/`. Each has an `en/` directory for English. Edit the relevant `README.md`, then run `npm run lessons` from the repository root with Node.js 22.16 or later. Pass lesson numbers to rebuild only those lessons in both languages, e.g. `npm run lessons -- 01 03`. Rebuild all lessons after adding or renaming one to refresh navigation. Run `npm ci` before `npm run typecheck`. See the [authoring guide](AGENTS.md) for slide order, narration, and deck builds.
-- **Playground examples** live in [presets.js](lessons/playground/presets.js). Each preset keeps its GLSL and bilingual labels together.
-- **Homepages** share [one template](src/home/template.html). Edit [Chinese copy](src/home/zh.json) or [English copy](src/home/en.json), then run `npm run pages` to generate both homepages.
-- **The homepage book** has [Chinese](experiments/book-motion/README.md) and [English](experiments/book-motion/en/README.md) drafts. Run `npm run pages` to rebuild the article and its interactive examples.
-- **A River in Mist** has [Chinese](experiments/ink-wash/README.md) and [English](experiments/ink-wash/en/README.md) articles. After editing either Markdown file, run `python3 experiments/ink-wash/build.py` and commit both updated articles.
-- **Browser scripts and shared styles** live in [src](src/), including the [Three.js book](src/home/book.ts) and [shared CSS](src/styles/). After editing TypeScript, CSS, or book SVGs, run `npm run pages`. It writes scripts and the Three.js license to `assets/scripts/` and minified CSS to `assets/styles/`. Git ignores both directories. The full build includes this step.
-- **Deployment** runs `npm run build` on Vercel and serves `site-dist/`. Public paths include `/lessons/06/`, `/lessons/06/slides/`, `/experiments/01/` and `/playground/`. English pages add the `/en/` prefix. The root `index.html` is the Chinese entry point and `en/index.html` is the English entry point.
+- **Skill packages** live in `skill-sources/<slug>/`. Copy the complete skill folder there first; `springboot-monolith` is included as the first example.
+- **Skill metadata and articles** live in `skills/<slug>/meta.ts`, `zh.ts` and `en.ts`. Keep both languages in the same shape. The article includes capabilities, quick start, an interactive command builder, parameter reference, project structure, workflow, stack, verification, FAQ and download contents. Installation and invocation instructions are not repeated per skill; they live in the shared usage guide.
+- **Usage guide copy** lives in `src/guide/zh.ts` and `src/guide/en.ts`, rendered by `npm run pages` to `guide/index.html` and `en/guide/index.html`.
+- **Skill pages and ZIP downloads** are generated by `npm run skills`. Pass slugs to rebuild only those, e.g. `npm run skills -- springboot-monolith`. The ZIP is deterministic and the generated downloads land in git-ignored `assets/downloads/`.
+- **Homepages** share [one template](src/home/template.html). Edit [Chinese copy](src/home/zh.json) or [English copy](src/home/en.json); the skill cards are generated from `skills/*/meta.ts`.
+- **Browser scripts and shared styles** live in [src](src/). Run `npm run pages` after editing CSS, TypeScript or homepage copy; it rebuilds `assets/scripts/`, `assets/styles/`, `index.html` and `en/index.html`.
+- **Deployment** runs on Cloudflare Pages: the GitHub repository `YYT-0901/My-Skills` connects to the Pages project `xiaobai-skills` on branch `main`, runs `npm run build` with Node `22.16` (`NODE_VERSION=22.16`), and serves `site-dist/`. Public paths are `/`, `/en/`, `/guide/`, `/en/guide/`, `/skills/<slug>/` and `/en/skills/<slug>/`. Set `SITE_ORIGIN` during the Cloudflare build only when using a different custom domain.
+- **Publishing updates** uses the project skill `.opencode/skills/publish-site/`. Ask the agent to publish, or run `node .opencode/skills/publish-site/scripts/publish.mjs --message "content: ..."` from the repository root. It runs `npm run typecheck` and `npm run build`, commits every change, pushes `main` to GitHub, and the Cloudflare Pages Git integration rebuilds automatically. Git push uses your local credential helper; no env var is needed after `git push` works, or run `gh auth login`. Optionally set `CLOUDFLARE_DEPLOY_HOOK_URL` to trigger a Pages deploy hook after the push when Git auto deployments are disabled.
 
 ---
 
-## 中文说明
+## 小白的技能库
 
-《给设计师的 Shader 课程》是盖文（Gavin）为设计师制作的一套中英双语 GLSL 入门课。六节课从给一个像素上色讲起，逐步做出会动的波浪点阵。每篇文章都按原课件的顺序编排，每张幻灯片下方就是对应的讲解。你可以点击幻灯片逐步查看演示，打开完整课件，也可以进入「动手试一试」修改代码。
+这里收集小白为日常开发整理的 Agent Skills。每个技能都是一个独立的 ZIP：里面有给 AI 阅读的 `SKILL.md`、生成脚本与项目模板，并配有一篇中英双语文章，讲清楚它能做什么、怎么用、会生成什么，以及如何验收。下载、安装和调用技能的统一说明放在共用的[使用指南](https://xiaobai-skills.pages.dev/guide/)里。
 
-[开始学习](https://shaders.work/) · [英文课程首页](https://shaders.work/en/) · [动手试一试](https://shaders.work/playground/)
+[技能库首页](https://xiaobai-skills.pages.dev/) · [英文首页](https://xiaobai-skills.pages.dev/en/) · [使用指南](https://xiaobai-skills.pages.dev/guide/)
 
-### 课程目录
+### 技能列表
 
-点击「在线文章」即可阅读课程。「Markdown 源文件」和「完整课件」指向本仓库中对应的文件。
-
-| 课程 | 在线文章 | Markdown 源文件 | 完整课件 |
-| --- | --- | --- | --- |
-| 01 · 什么是 Shader？ | [中文](https://shaders.work/lessons/01/) · [EN](https://shaders.work/en/lessons/01/) | [中文](lessons/01-what-is-a-shader/README.md) · [EN](lessons/01-what-is-a-shader/en/README.md) | [中文](slides/01-what-is-a-shader/index.html) · [EN](slides/01-what-is-a-shader/en/index.html) |
-| 02 · 坐标和颜色 | [中文](https://shaders.work/lessons/02/) · [EN](https://shaders.work/en/lessons/02/) | [中文](lessons/02-coordinates-and-color/README.md) · [EN](lessons/02-coordinates-and-color/en/README.md) | [中文](slides/02-coordinates-and-color/dist/index.html) · [EN](slides/02-coordinates-and-color/en/index.html) |
-| 03 · Shader 画圆 | [中文](https://shaders.work/lessons/03/) · [EN](https://shaders.work/en/lessons/03/) | [中文](lessons/03-draw-a-circle/README.md) · [EN](lessons/03-draw-a-circle/en/README.md) | [中文](slides/03-draw-a-circle/index.html) · [EN](slides/03-draw-a-circle/en/index.html) |
-| 04 · 径向渐变与羽化 | [中文](https://shaders.work/lessons/04/) · [EN](https://shaders.work/en/lessons/04/) | [中文](lessons/04-radial-gradients-and-feathering/README.md) · [EN](lessons/04-radial-gradients-and-feathering/en/README.md) | [中文](slides/04-radial-gradients-and-feathering/dist/index.html) · [EN](slides/04-radial-gradients-and-feathering/en/index.html) |
-| 05 · 动效和交互 | [中文](https://shaders.work/lessons/05/) · [EN](https://shaders.work/en/lessons/05/) | [中文](lessons/05-animation-and-interaction/README.md) · [EN](lessons/05-animation-and-interaction/en/README.md) | [中文](slides/05-animation-and-interaction/index.html) · [EN](slides/05-animation-and-interaction/en/index.html) |
-| 06 · 波浪点阵 | [中文](https://shaders.work/lessons/06/) · [EN](https://shaders.work/en/lessons/06/) | [中文](lessons/06-dot-patterns/README.md) · [EN](lessons/06-dot-patterns/en/README.md) | [中文](slides/06-dot-patterns/index.html) · [EN](slides/06-dot-patterns/en/index.html) |
-| 07 · 噪点渐变 | [中文](https://shaders.work/lessons/07/) · [EN](https://shaders.work/en/lessons/07/) | [中文](lessons/07-grainy-gradient/README.md) · [EN](lessons/07-grainy-gradient/en/README.md) | [中文](slides/07-grainy-gradient/index.html) · [EN](slides/07-grainy-gradient/en/index.html) |
-| 08 · 流动渐变 | [中文](https://shaders.work/lessons/08/) · [EN](https://shaders.work/en/lessons/08/) | [中文](lessons/08-flowing-gradient/README.md) · [EN](lessons/08-flowing-gradient/en/README.md) | [中文](slides/08-flowing-gradient/dist/index.html) · [EN](slides/08-flowing-gradient/en/dist/index.html) |
-
-### 动手试一试
-
-从课程顶部进入「动手试一试」，就会载入本课的示例。在代码面板中修改 GLSL，点击 **运行 Shader** 即可查看效果。示例菜单里还有网格渐变、摩尔纹和纸张褶皱等独立实验。实时预览使用 WebGL 2。
-
-[中文版 Playground](https://shaders.work/playground/) · [英文版 Playground](https://shaders.work/en/playground/)
+| 技能 | 简介 | 文章 | 下载 | 源码 |
+| --- | --- | --- | --- | --- |
+| `springboot-monolith` v1.0.0 | 生成或续建 Spring Boot 3.5.4 单体多模块项目：一个 POM、一个启动类、按业务域分包 | [中文](https://xiaobai-skills.pages.dev/skills/springboot-monolith/) · [EN](https://xiaobai-skills.pages.dev/en/skills/springboot-monolith/) | [ZIP](https://xiaobai-skills.pages.dev/assets/downloads/springboot-monolith.zip) | [skill-sources/springboot-monolith](skill-sources/springboot-monolith) |
+| `animated-diagram` v1.0.0 | 把代码库、部署拓扑或业务流程画成可交互的动画 SVG 架构图与流程图，支持视角筛选与 SVG / 2x PNG 导出 | [中文](https://xiaobai-skills.pages.dev/skills/animated-diagram/) · [EN](https://xiaobai-skills.pages.dev/en/skills/animated-diagram/) | [ZIP](https://xiaobai-skills.pages.dev/assets/downloads/animated-diagram.zip) | [skill-sources/animated-diagram](skill-sources/animated-diagram) |
 
 ### 本地预览
 
-使用 Node.js 22.16 或更高版本和 Python 3，在仓库根目录安装依赖、构建网站并启动本地服务器。无需配置 API 密钥。
+需要 Node.js 22.16 或更高版本。在仓库根目录执行：
 
 ```sh
 npm ci
 npm run build
-python3 -m http.server 8000
+python -m http.server 8000
 ```
 
-打开[中文首页](http://localhost:8000/)或[英文首页](http://localhost:8000/en/)开始浏览。第 1 课的四段视频托管在 Cloudflare R2，通过 `media.shaders.work` 播放，需要联网。视频封面和英文字幕随网站一起提供。
+打开[中文首页](http://localhost:8000/)或[英文首页](http://localhost:8000/en/)。技能文章地址为 `http://localhost:8000/skills/<slug>/`（英文为 `/en/` 后缀）；使用指南地址为 `http://localhost:8000/guide/`（英文为 `http://localhost:8000/en/guide/`）。
 
-### 修改课程与部署
+不需要任何 API Key。页面采用掌机风格皮肤：西文标题与标签使用 Pixelify Sans，中文正文回退到系统界面字体，代码使用 Consolas 或 Cascadia Mono；构建时像素字体及其许可证会一起输出到 `assets/styles/fonts/`。
 
-- **课程文章**放在 `lessons/NN-slug/` 下，**课件**放在 `slides/NN-slug/` 下。英文版分别位于各自的 `en/` 子目录。修改相应语言的 `README.md` 后，使用 Node.js 22.16 或更高版本在仓库根目录运行 `npm run lessons`。运行 `npm run lessons -- 01 03` 可单独生成第 1、3 课的中英文页面。新增课程或修改标题后，请重新生成所有课程以更新导航。运行 `npm run typecheck` 前先执行 `npm ci`。幻灯片顺序、讲解文字和课件构建约定见[编写指南](AGENTS.md)。
-- **Playground 示例**集中在 [presets.js](lessons/playground/presets.js)，每个示例的 GLSL 代码和中英文标签放在一起。
-- **课程首页**共用[同一份模板](src/home/template.html)。修改[中文文案](src/home/zh.json)或[英文文案](src/home/en.json)后，运行 `npm run pages` 生成两个首页。
-- **《如何 Vibe Coding 网站里的动效》**有[中文](experiments/book-motion/README.md)和[英文](experiments/book-motion/en/README.md)两版草稿。运行 `npm run pages` 更新文章和互动示例。
-- **《烟江孤舟》**有[中文](experiments/ink-wash/README.md)和[英文](experiments/ink-wash/en/README.md)两版文章。编辑 Markdown 后，运行 `python3 experiments/ink-wash/build.py` 并提交更新后的文章。
-- **浏览器脚本和共享样式**放在 [src](src/)，包括 [Three.js 翻书动画](src/home/book.ts) 和[共享 CSS](src/styles/)。修改 TypeScript、CSS 或书页 SVG 后，运行 `npm run pages`。脚本和 Three.js 许可证会写入 `assets/scripts/`，压缩后的 CSS 会写入 `assets/styles/`。Git 会忽略这两个目录。完整构建也会执行这一步。
-- **网站部署**使用 Vercel，运行 `npm run build` 生成静态目录 `site-dist/`。课程、课件、实验和编辑器的公开路径分别为 `/lessons/06/`、`/lessons/06/slides/`、`/experiments/01/` 和 `/playground/`，英文页面统一加上 `/en/` 前缀。中文入口是 `index.html`，英文入口是 `en/index.html`。
+### 编辑说明
+
+- **技能包源文件**放在 `skill-sources/<slug>/`，需要把完整的技能文件夹复制进来；`springboot-monolith` 已作为第一个示例包含在仓库中。
+- **技能元数据与文章**放在 `skills/<slug>/` 下的 `meta.ts`、`zh.ts`、`en.ts`。两种语言的结构必须保持一致。文章包含能力、快速开始、交互式命令生成器、参数表、目录结构、工作流、技术栈、验收清单、常见问题与下载内容；安装与调用说明统一写在共用指南里，不在每个技能文章中重复。
+- **使用指南文案**放在 `src/guide/zh.ts` 和 `src/guide/en.ts`，由 `npm run pages` 生成 `guide/index.html` 与 `en/guide/index.html`。
+- **技能页面与 ZIP 下载**由 `npm run skills` 生成；可以传入 slug 只重建指定技能，例如 `npm run skills -- springboot-monolith`。ZIP 构建结果是确定的，输出到被 Git 忽略的 `assets/downloads/`。
+- **首页**共用[一个模板](src/home/template.html)，文案在[中文](src/home/zh.json)和[英文](src/home/en.json) JSON 中；技能卡片由 `skills/*/meta.ts` 自动生成。修改浏览器脚本、共享样式或首页文案后运行 `npm run pages`。
+- **部署**运行在 Cloudflare Pages：GitHub 仓库 `YYT-0901/My-Skills` 连接 Pages 项目 `xiaobai-skills` 的 `main` 分支，使用 Node `22.16`（`NODE_VERSION=22.16`）执行 `npm run build` 并发布 `site-dist/`。公开地址为 `/`、`/en/`、`/guide/`、`/en/guide/`、`/skills/<slug>/` 与 `/en/skills/<slug>/`。只有绑定自定义域名时，才需要在 Cloudflare 构建环境中设置 `SITE_ORIGIN`。
+- **发布更新**使用项目级技能 `.opencode/skills/publish-site/`。对 agent 说发布更新，或在仓库根目录执行 `node .opencode/skills/publish-site/scripts/publish.mjs --message "content: ..."`：脚本会依次执行 `npm run typecheck`、`npm run build`，提交全部改动并推送 `main` 到 GitHub，Cloudflare Pages 的 Git 集成会自动重新构建。正常推送使用本机 Git 凭据助手，不需要额外环境变量；若尚未登录，先执行 `gh auth login`。只有在关闭 Git 自动部署、需要脚本手动触发部署钩子时，才设置 `CLOUDFLARE_DEPLOY_HOOK_URL`。
